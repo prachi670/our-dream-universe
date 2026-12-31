@@ -22,15 +22,17 @@ h1{font:600 clamp(2.7rem,9vw,5.5rem)/1.05 'Playfair Display',Georgia,serif;margi
 .row{display:flex;gap:8px;align-items:center}.row>*{min-width:0}.row input{flex:1}.video{aspect-ratio:16/9;background:#050a1b;border-radius:13px;display:grid;place-items:center;overflow:hidden;margin-top:12px}.video iframe{width:100%;height:100%;border:0}.count{text-align:center;color:var(--gold);font:500 clamp(2rem,9vw,3.6rem) 'DM Sans',system-ui,sans-serif;letter-spacing:.08em;margin:13px 0;font-variant-numeric:tabular-nums}.hint{font-size:.75rem;color:#9eadd8}.footer{text-align:center;color:#8090bd;font-size:.75rem;padding:20px 0 0}
 @media(max-width:620px){.memory-grid{grid-template-columns:repeat(2,1fr)}.notes,.tiles{grid-template-columns:1fr}.wide{grid-column:auto}.topbar{align-items:flex-start}.brand{font-size:1.25rem}.panel{padding:16px}}
 </style>
+<link rel="stylesheet" href="theatre.css">
+<link rel="stylesheet" href="app.css">
 </head>
 <body>
 <div id="stars"></div>
 <section class="welcome screen" id="welcome">
  <div class="welcome-inner">
   <div class="kicker">a little universe made for two</div><div class="moon">☾</div>
-  <h1>Our Dream<br>Universe</h1>
+  <h1>Welcome to Our<br>Dream Universe</h1>
   <p class="intro">Two places, one shared sky. A little corner for our memories, notes, music and moments — made with care, just for us.</p>
-  <button class="btn" id="enter">Enter our universe ✦</button>
+  <button class="btn" id="enter">Start Our Journey ✦</button>
   <div class="small">Take a breath, make a wish, and come in ♡</div>
  </div>
 </section>
@@ -61,13 +63,7 @@ h1{font:600 clamp(2.7rem,9vw,5.5rem)/1.05 'Playfair Display',Georgia,serif;margi
    <div class="tile"><div class="emoji">🎮</div><h3>Couple games</h3><p>Quick questions, silly challenges and who-knows-who-better.</p></div>
   </div>
  </section>
- <section class="page" id="theatre">
-  <div class="panel"><div class="kicker">tickets for two, wherever you are</div><h2 class="section-title">Our Little Theatre 🎬</h2><p class="muted">Paste a YouTube video URL. Some videos may not allow embedding. In this first version, each phone loads the link separately.</p>
-   <input class="field" id="youtubeUrl" placeholder="https://www.youtube.com/watch?v=...">
-   <button class="btn secondary" id="loadVideo">Open on the theatre screen</button>
-   <div class="video" id="videoBox"><span class="hint">Your screen is waiting for a movie ✦</span></div>
-  </div>
- </section>
+ <section class="page" id="theatre"></section>
  <section class="page" id="countdown">
   <div class="panel" style="text-align:center"><div class="kicker">one sky, one celebration</div><h2 class="section-title">Our New Year Countdown ✨</h2><p class="muted">A local preview countdown. We’ll use shared server time in the synchronized version.</p><div class="count" id="clock">--:--:--</div><div class="hint">Hours : Minutes : Seconds until the next January 1</div></div>
  </section>
@@ -80,7 +76,14 @@ document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.quer
 document.getElementById('photoPicker').addEventListener('change',e=>{const grid=document.getElementById('photoGrid');[...e.target.files].forEach(file=>{if(!file.type.startsWith('image/'))return;const card=document.createElement('div');card.className='memory';const img=document.createElement('img');img.alt='Uploaded memory';img.src=URL.createObjectURL(file);const caption=document.createElement('input');caption.placeholder='Write a caption...';card.append(img,caption);grid.prepend(card)})});
 document.getElementById('addNote').onclick=()=>{const input=document.getElementById('noteInput');const value=input.value.trim();if(!value)return;const note=document.createElement('div');note.className='note';note.textContent='“'+value+'”';document.getElementById('notes').prepend(note);input.value=''};
 function videoId(value){try{const u=new URL(value);if(u.hostname.includes('youtu.be'))return u.pathname.slice(1).split('/')[0];if(u.searchParams.get('v'))return u.searchParams.get('v');const m=u.pathname.match(/\/(embed|shorts)\/([^/?]+)/);return m?m[2]:null}catch{return null}}
-document.getElementById('loadVideo').onclick=()=>{const id=videoId(document.getElementById('youtubeUrl').value.trim());const box=document.getElementById('videoBox');if(!id){box.innerHTML='<span class="hint">Please paste a valid YouTube video URL.</span>';return}box.innerHTML='';const frame=document.createElement('iframe');frame.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id);frame.title='YouTube theatre player';frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';frame.allowFullscreen=true;box.appendChild(frame)};
 function tick(){const now=new Date(),target=new Date(now.getFullYear()+1,0,1),ms=Math.max(0,target-now);let h=Math.floor(ms/3600000),m=Math.floor(ms%3600000/60000),s=Math.floor(ms%60000/1000);document.getElementById('clock').textContent=[h,m,s].map(v=>String(v).padStart(2,'0')).join(':');setTimeout(tick,1000)}
 </script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="config.js"></script>
+<script>(()=>{const r=new URLSearchParams(location.search).get('room')||localStorage.getItem('duRoom');if(r)history.replaceState(null,'','?room='+encodeURIComponent(r))})()</script>
+<script src="login.js"></script>
+<script src="theatre.js"></script>
+<script src="app.js"></script>
 </body></html>
