@@ -1,0 +1,12 @@
+.cin{position:fixed;inset:0;z-index:60;background:#0c0618;overflow:hidden}.cin[hidden]{display:none}
+.cin-stage{position:absolute;left:50%;top:50%;width:min(100vw,177.7vh);aspect-ratio:1672/941;transform:translate(-50%,-50%);container-type:inline-size}
+@media(orientation:portrait){.cin-stage{width:min(100vh,177.7vw);transform:translate(-50%,-50%) rotate(90deg)}}
+.cin-bg{width:100%;height:100%;display:block;transition:filter .5s}
+[data-theme=romantic] .cin-bg{filter:sepia(.55) saturate(1.2)}[data-theme=champagne] .cin-bg{filter:sepia(.7) brightness(1.3)}[data-theme=emerald] .cin-bg{filter:hue-rotate(-120deg) saturate(.8)}
+.cin .th-screen{position:absolute;margin:0;border:0;border-radius:0;box-shadow:none;aspect-ratio:auto;background:none}
+.cin .th-screen.on{background:#000;clip-path:polygon(0 0,100% 0,100% 100%,29% 100%,23% 88%,21.5% 78%,26% 68%,26% 58%,21% 47%,13% 41%,4% 43%,0 48%)}
+.cin .th-screen:not(.on)>*{visibility:hidden}
+.cin button.hot{position:absolute;border:0;background:transparent;color:transparent;border-radius:1cqw;padding:0;font-size:1cqw}
+.cin button.hot:active,.cin button.hot:focus-visible{outline:2px solid #fff;background:#fff3}
+.cin button.fill{background:#7c2fd0;color:#fff;font-size:1.3cqw}
+.cin-msg{position:absolute;left:1.5%;bottom:9%;max-width:35%;font-size:1.3cqw;background:#160a2ccc;color:#fff;border-radius:1cqw;padding:0 .8cqw;overflow-wrap:anywhere}
